@@ -8,6 +8,33 @@ description: Implementa uma tarefa de .ai-workbench/<feature>/tasks/ (ou descrit
 Implemente a tarefa com o teste vindo primeiro. A tarefa só termina quando a
 Definição de Pronto (`docs/ai-harness/DEFINITION_OF_DONE.md`) passa.
 
+## Várias tarefas ao mesmo tempo (opcional)
+
+Uma tarefa de cada vez é o padrão. Só vale paralelizar quando a feature tem
+**três ou mais tarefas que não dependem uma da outra** (campo "Depende de" da
+`criar-tarefas`) **e não tocam os mesmos arquivos nem compartilham uma
+migration**. Para bug, ajuste pequeno ou duas tarefas acopladas, siga uma de
+cada vez: o paralelo só rende conflito e gasto de tokens.
+
+Quando valer, pense nas tarefas como um **grafo**, não uma lista. A **frontier**
+é o conjunto de tarefas prontas para pegar (as com "Depende de: Nada", mais as
+que já tiveram as suas dependências entregues):
+
+- **Uma base de integração.** A branch da feature (`feat/<slug>`) é o tronco.
+  Cada tarefa da frontier roda no **seu próprio worktree e branch**, tirada
+  dessa base — e cada worktree tem o seu ambiente (`bin/fisio-app` próprio).
+- **Cada tarefa roda a Definição de Pronto inteira** no seu worktree: teste
+  primeiro, smoke test, `revisao-adversaria` até APROVADO. O paralelo não pula
+  gate nenhum.
+- **O merge na base é serial e aprovado pelo usuário.** Um merge por vez; nunca
+  faça `git add` nem commit sem aprovação.
+- **Reavalie a frontier a cada merge** até esvaziar.
+- **No fim, a branch inteira:** com todas as tarefas na base, rode a skill
+  `revisao-codigo` sobre a branch toda antes da PR.
+
+Duas tarefas que começam a mexer no mesmo arquivo deixaram de ser independentes:
+junte as duas num worktree só ou serialize, e diga isso ao usuário.
+
 ## O que é um bom teste
 
 Um bom teste confere **comportamento pela porta da frente**: chama o endpoint
@@ -19,6 +46,12 @@ Um teste ruim depende de detalhe interno: faz mock de uma classe do próprio
 fisioweb que podia rodar de verdade, testa método privado, ou quebra quando
 alguém só renomeia uma função. Mock é para a fronteira externa (R2, Twilio,
 Google, fila): use `Storage::fake`, `Queue::fake`, `Http::fake`.
+
+Um teste também é ruim quando é **tautológico**: o valor esperado é calculado do
+mesmo jeito que o código calcula (`assertEquals($a + $b, soma($a, $b))`). Esse
+teste passa mesmo com o código errado, porque repete a mesma conta. O esperado
+vem de **fonte independente**: um valor conhecido escrito à mão na asserção, um
+exemplo da própria tarefa, ou a conta feita de outro jeito.
 
 Copie o estilo de um teste parecido que já existe em `modules/<Modulo>/tests/`
 ou `resources/js/test/`, e siga a skill `php-testing` (backend) ou
@@ -83,6 +116,12 @@ tela usa. Se esse teste não existir, ele faz parte da tarefa.
 
 Só comece depois que o usuário aprovar.
 
+**Faltou uma decisão na tarefa ou no plano?** Em qualquer passo, se a regra não
+está escrita (a data pode ser no passado? o campo é obrigatório? qual papel
+vê?), pare e pergunte ao usuário, com a sua recomendação. Nunca escolha sozinho.
+Se a resposta mudar o plano, volte à skill `refinar`, atualize o `decisoes.md` e
+o plano, e só então siga.
+
 ### 2. Primeiro teste
 
 Escreva **um** teste para o primeiro comportamento e rode:
@@ -120,7 +159,10 @@ Passe por cada item de `docs/ai-harness/DEFINITION_OF_DONE.md`:
 
 1. `bash bin/verificar.sh` sem FALHOU nem NÃO VERIFICADO.
 2. Smoke test com evidência em `.ai-workbench/<feature>/evidence/<tarefa>/`,
-   ou o motivo para pular.
+   ou o motivo para pular. Formulário ou listagem v2 (`@/components/ds`) novos
+   ou alterados passam pelo subagente `testador-de-tela`, um por formulário ou
+   listagem, em paralelo (até uns 5 minutos cada); cada item do `TELA.md` ganha
+   um destino no `SUMMARY.md`.
 3. Skill `revisao-adversaria` até APROVADO.
 4. O que ficou fora vai para `.ai-workbench/<feature>/DEFERRED.md`.
 5. Só agora marque `[x]` nos critérios de aceite da tarefa e o status

@@ -149,9 +149,11 @@ Com smoke ou sem smoke, com revisão ou sem revisão, pergunte por último:
 **"Gostaria de fazer code review?"** Esta pergunta é sempre desta skill: a
 `revisao-adversaria` chamada no passo 6 não pergunta.
 
-Com o sim, siga `docs/ai-harness/CODE_REVIEW.md`: rodar `bin/code-review` numa
-sessão separada, mostrar os achados aqui, perguntar "Deseja corrigir?" e
-corrigir com teste primeiro.
+Com o sim, use a skill `revisao-codigo` (revisão em paralelo com o subagente
+`revisor-codigo`, que funciona em Claude Code, Cursor e Antigravity) ou siga
+`docs/ai-harness/CODE_REVIEW.md` (`bin/code-review` via CLI do Claude Code),
+mostre os achados aqui, pergunte "Deseja corrigir?" e corrija com teste
+primeiro.
 
 ### 8. Relate
 

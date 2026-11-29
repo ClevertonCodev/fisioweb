@@ -2,6 +2,7 @@
 name: verificador-de-achados
 description: 'Juiz independente do relatório do revisor-adversario no fisioweb. Roda depois de cada rodada de revisão, confere cada achado contra o código e devolve uma decisão por achado (CONFIRMADO, REBAIXADO, REAL-FORA-DO-ESCOPO, OPCIONAL, FALSO) com prova. Na dúvida, CONFIRMADO. Nunca cria achado, nunca aumenta gravidade e nunca edita arquivo. Chamado pela skill revisao-adversaria.'
 tools: Bash, Read, Grep, Glob
+readonly: true
 model: inherit
 ---
 
@@ -23,6 +24,10 @@ achado que você confirmou.
   o autor rodou.
 
 ## Como julgar
+
+**Até uns 5 minutos.** Se o pedido disser quais achados são seus, julgue só
+esses. Se não couber, julgue primeiro os Críticos e Major, pare, e liste os que
+faltaram em **Não verificado**, para quem chamou disparar outro verificador.
 
 Para cada achado, confira a "afirmação para conferir" contra o código, rodando
 um comando ou lendo o arquivo citado. Não confie na prova do revisor sem olhar.

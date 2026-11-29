@@ -45,10 +45,11 @@ todas as camadas que a funcionalidade toca. Nunca uma camada inteira de uma vez
      "Decisões de Implementação" ou o `decisoes.md`. Se contradiz, o plano ou a
      fatia está errado: pergunte qual.
 
-5. **Confira se cada tarefa está pronta para ser pega.** Uma tarefa só sai
-   daqui se todos os critérios de aceite podem ser conferidos (um teste, um
-   comando, uma tela que alguém abre) e se nada nela depende de uma decisão que
-   ninguém tomou. Se faltar decisão, volte ao usuário.
+5. **Confira se cada tarefa está pronta para ser pega**, pela seção 2 da
+   Definição de Preparado (`docs/ai-harness/DEFINITION_OF_READY.md`). Uma tarefa
+   só sai daqui se passar em todos os itens (todos os critérios de aceite podem
+   ser conferidos por teste, comando ou tela, e nada depende de uma decisão que
+   ninguém tomou). Se faltar decisão, volte ao usuário.
 
    **Critério de aceite fixo.** Toda tarefa sai com a linha "Um usuário de
    outra clínica não vê nem altera nada desta funcionalidade", escrita assim,

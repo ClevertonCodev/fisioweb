@@ -198,7 +198,7 @@ que a sua mudança nunca produziria):
 
 | Mudança | O que fica |
 |---|---|
-| Só tela | `frontend/<fluxo>/` por fluxo, mais `SUMMARY.md` |
+| Só tela | `frontend/<fluxo>/` por fluxo (com o `TELA.md` do `testador-de-tela` se é formulário ou listagem v2), mais `SUMMARY.md` |
 | Só backend | `backend/<caso>.txt` por endpoint e por caso de permissão, mais `SUMMARY.md` |
 | As duas | as duas coisas acima |
 | Nenhuma das duas (job da fila, comando Artisan, PDF, mensagem) | `backend/<caso>.txt` com a chamada que disparou e a saída (o PDF gerado, a saída do comando, o log do job), mais `SUMMARY.md` |
@@ -222,6 +222,24 @@ que a sua mudança nunca produziria):
    que o usuário faria e fique de olho em erro
    no console, na rede e na tela. Salve cada print em `frontend/<fluxo>/`, uma
    pasta por fluxo, para que refazer um fluxo não apague a evidência dos outros.
+
+   **Formulário ou listagem v2 (`@/components/ds`) novos ou alterados:** chame o
+   subagente `testador-de-tela` (`subagent_type: "testador-de-tela"` no Claude
+   Code; `invoke_subagent` com `TypeName: "testador-de-tela"` no Antigravity)
+   com a URL, o que a tarefa mudou nela (formulário, listagem ou os dois: ele
+   roda só isso), as regras da tarefa e do plano (obrigatórios, faixa de data,
+   valores padrão, ordem das listas, o que cada filtro filtra) e a pasta
+   `frontend/<fluxo>/`. Tela sem formulário nem listagem (ou tela v1 legada) não
+   chama o testador. **Um testador por formulário ou listagem**, em paralelo,
+   cada um com até uns 5 minutos de trabalho. Eles rodam enquanto você testa o
+   backend e cada um devolve três listas no `TELA.md` dele:
+   - **bug claro:** corrija, com teste, como na implementação;
+   - **backend recusa:** não é bug; fica registrado;
+   - **dúvida:** pergunte ao usuário, uma por vez, com a sua recomendação.
+     Nunca resolva sozinho uma dúvida de regra de negócio.
+
+   Cada item do `TELA.md` precisa de um destino no `SUMMARY.md`: corrigido,
+   backend recusa, decidido pelo usuário (e o quê) ou `DEFERRED.md`.
 3. **Backend:** chame o endpoint por HTTP de verdade, com um token de verdade
    (`POST /api/clinic/auth/login`, `/api/admin/auth/login` ou
    `/api/patient/auth/login`). Confira status, formato da resposta (envelope
@@ -262,16 +280,19 @@ depois o `verificador-de-achados`, e repete até passar.
   a saída de um comando que rodou e que o verificador não tinha visto. Se o
   achado for confirmado de novo, uma pessoa decide, olhando as provas lado a
   lado.
-- O revisor olha por cinco ângulos e diz qual ângulo achou cada problema:
+- O revisor olha por seis ângulos e diz qual ângulo achou cada problema:
   **segurança**, **casos de borda**, **lacuna de verificação** (afirmação sem
-  prova, evidência faltando, teste que não testa), **estrutura e arquitetura**
-  e **regras do fisioweb**.
-- A primeira rodada usa os cinco. As seguintes podem ser mais focadas, mas
-  **segurança e regras do fisioweb nunca saem**: uma correção pode abrir uma
-  brecha de `clinic_id` enquanto conserta outra coisa. Volte a incluir lacuna de
-  verificação quando a correção mudou comportamento, e estrutura quando mexeu em
-  migration, model, fronteira de módulo ou listagem. Na dúvida, use os cinco.
-  Diga os ângulos da rodada no pedido ao revisor, toda vez.
+  prova, evidência faltando, teste que não testa ou tautológico), **estrutura e
+  arquitetura**, **regras do fisioweb** e **fidelidade à tarefa** (o diff faz o
+  que a tarefa pediu, sem faltar requisito nem inventar escopo).
+- A primeira rodada usa os seis (divididos em paralelo entre dois revisores, ou
+  mais por grupo de arquivos quando o diff for grande; cada subagente com até
+  uns 5 minutos). As seguintes podem ser mais focadas, mas **segurança e regras
+  do fisioweb nunca saem**: uma correção pode abrir uma brecha de `clinic_id`
+  enquanto conserta outra coisa. Volte a incluir lacuna de verificação e
+  fidelidade à tarefa quando a correção mudou comportamento, e estrutura quando
+  mexeu em migration, model, fronteira de módulo ou listagem. Na dúvida, use os
+  seis. Diga os ângulos da rodada no pedido ao revisor, toda vez.
 - Diga no pedido também contra qual branch comparar. Sem isso, ele revisa de novo
   o que já foi revisado.
 - Crítico e Major travam: corrija e rode a revisão de novo. Minor vai na

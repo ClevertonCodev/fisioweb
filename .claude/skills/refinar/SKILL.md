@@ -26,6 +26,10 @@ decisões de que outras dependem.
 
 ## O que sempre precisa sair resolvido no fisioweb
 
+A seção 1 da Definição de Preparado (`docs/ai-harness/DEFINITION_OF_READY.md`)
+lista o que a funcionalidade precisa ter resolvido para virar plano. Leia antes
+da primeira pergunta e percorra cada item durante a entrevista:
+
 - **Quem usa:** admin do painel master, clínica (`admin`, `physiotherapist`,
   `secretary`) ou paciente? Qual papel libera cada ação?
 - **Isolamento:** o que uma clínica nunca pode ver da outra, e o que um paciente
@@ -34,7 +38,7 @@ decisões de que outras dependem.
   (`Clinic`, `ClinicScheduling`, `TreatmentProgram`, `ClinicalRecord`...), ou
   se precisa de módulo novo. Se outro módulo precisa do dado, por qual contrato
   ou evento. Qual área do SPA (`pages/admin`, `pages/clinic`, área do
-  paciente).
+  paciente) e se a tela é v1 (shadcn) ou v2 (`@/components/ds`).
 - **Dados:** precisa de migration? Mexe em tabela grande? Há dado antigo para
   converter? É dado de saúde (LGPD)?
 - **Fila e integrações:** algo roda em job (PDF, upload para R2, WhatsApp,
@@ -83,7 +87,27 @@ fim.
 
 ## Quando parar
 
-Quando não houver mais decisão em aberto, confira que o `decisoes.md` tem tudo o
-que foi decidido e o que ficou fora, e que a seção "Em aberto" saiu ou ficou
-vazia. Mostre ao usuário o caminho do arquivo e um resumo em tópicos, e sugira o
+Quando a seção 1 da Definição de Preparado (`docs/ai-harness/DEFINITION_OF_READY.md`)
+passar e não houver mais decisão em aberto, confira que o `decisoes.md` tem tudo
+o que foi decidido e o que ficou fora, e que a seção "Em aberto" saiu ou ficou
+vazia.
+
+**Revisor independente.** Chame o subagente `revisor-de-requisitos`
+(`subagent_type: "revisor-de-requisitos"` no Claude Code; no Cursor, o subagente
+de mesmo nome; no Antigravity, `invoke_subagent` com
+`TypeName: "revisor-de-requisitos"`, carregado por `.agents/plugins/fisioweb/` —
+fallback: `define_subagent` sem `EnableWriteTools` usando
+`.claude/agents/revisor-de-requisitos.md`) passando o caminho do `decisoes.md`
+(e a issue ou protótipo, se houver). Ele não participou da entrevista e aponta o
+que ficou vago, sem decisão ou decidido sem o usuário dizer, da P0 para a P3.
+
+- Faça cada pergunta dele ao usuário, uma por vez, na ordem da prioridade,
+  também as P3: deixar para depois é decisão do usuário, não sua nem do
+  revisor. Grave cada resposta no `decisoes.md`.
+- Se as respostas abriram decisão nova, siga a entrevista e chame o revisor de
+  novo no fim. No máximo duas vezes: depois disso, mostre ao usuário o que
+  sobrou e pergunte se segue para o plano.
+- Veredito `PREPARADO`: siga.
+
+Mostre ao usuário o caminho do arquivo e um resumo em tópicos, e sugira o
 próximo passo: a skill `escrever-plano`.

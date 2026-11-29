@@ -30,7 +30,8 @@ node tools/playwright/screenshot.mjs 'http://localhost:8000/clinica/pacientes' i
 node tools/playwright/flow.mjs roteiro.json            # fluxo caçando erro (--video só para bug)
 node tools/playwright/frames.mjs video.webm --at 8,17  # vídeo → storyboard.png
 php tools/playwright/qa-mestre/usuarios.php clinica --clinica <id> --alvo <tarefa>  # usuários QA por papel (skill qa-mestre)
-node tools/playwright/qa-mestre/campos.mjs '<url>' --click '<abrir>'               # campos inválidos por tipo (guia: tools/playwright/qa-mestre/README.md)
+node tools/playwright/qa-mestre/campos.mjs '<url>' --click '<abrir>'               # campos inválidos por tipo e --botao (guia: tools/playwright/qa-mestre/README.md)
+node tools/playwright/listagem.mjs '<url>'                                         # padrões de listagem: célula vazia, formato, Buscar, tempo (testador-de-tela)
 ```
 
 ## Várias tarefas ao mesmo tempo (Docker por worktree)
@@ -147,6 +148,7 @@ Skills vivem só em **`.claude/skills/`** e subagentes só em **`.claude/agents/
 | Revisão de segurança e autorização (Policies, `clinic_id`, permissions.ts, RequireClinicAdmin) | [`security-audit`](.claude/skills/security-audit/SKILL.md) |
 | Protótipo descartável para responder uma dúvida de desenho (lógica/estado em HTML único, ou variantes de UI via `?variant=`) | [`prototype`](.claude/skills/prototype/SKILL.md) |
 | Testar tela no navegador, smoke test de tela, caçar bug, gravar ou assistir vídeo de bug (`tools/playwright/`, Chromium headless) | [`qa-navegador`](.claude/skills/qa-navegador/SKILL.md) |
+| Revisão da branch inteira antes da PR (3 instâncias paralelas do `revisor-codigo` + `lacunas` + `verificador-de-achados` + teste vermelho) | [`revisao-codigo`](.claude/skills/revisao-codigo/SKILL.md) |
 | QA de aceite por modo (`testes`, `tela`, `prototipo`, `quebrar`, `acesso`; ex.: `/qa-mestre prototipo` só compara com o protótipo): conferir os critérios de aceite da entrega com vídeo e decidir se dispensa o QA humano; mostra o plano de fatias com tempo e tokens, o operador escolhe quais rodar, e pergunta antes de cada rodada nova (`docs/ai-harness/DEFINICAO_DE_QA.md`; só o usuário chama) | [`qa-mestre`](.claude/skills/qa-mestre/SKILL.md) |
 
 ### Diagnóstico e arquitetura
@@ -249,6 +251,13 @@ Cada feature tem a própria pasta em `.ai-workbench/` com `README.md`,
 `decisoes.md`, `plans/`, `tasks/`, `evidence/`, `review/`, `qa/` e `DEFERRED.md`; a
 raiz tem um `DEFERRED.md` para o que não pertence a nenhuma feature. Detalhes
 na seção "Pasta de trabalho" da Definição de Pronto.
+
+## Definição de Preparado
+
+Antes de começar, a feature e a tarefa passam por
+`docs/ai-harness/DEFINITION_OF_READY.md`: a `refinar` só termina quando a seção
+1 passa, conferida pelo subagente `revisor-de-requisitos`, e a `criar-tarefas`
+só salva uma tarefa que passa na seção 2. Faltou um item, pergunte ao usuário.
 
 ## Definição de Pronto
 

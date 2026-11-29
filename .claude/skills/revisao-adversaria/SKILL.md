@@ -50,19 +50,50 @@ revisão adversária.
 
 3. **Chame o revisor** (`revisor-adversario`). Cinco coisas
    vão em **todo** pedido:
-   - os ângulos da rodada (na primeira, os cinco);
+   - os ângulos da rodada (na primeira, os seis);
    - a branch base;
-   - a feature e a tarefa, com o caminho de `<pasta>/tasks/<tarefa>.md`;
+   - a feature e a tarefa, com o **texto da tarefa**: se houver descrição
+     escrita (em `<pasta>/tasks/<tarefa>.md` ou o que o usuário passou), salve
+     como foi escrito, sem resumir, em `<pasta>/review/<tarefa>/tarefa.md` e
+     passe o caminho (ou `<pasta>/tasks/<tarefa>.md`). É o que o ângulo
+     `fidelidade-a-tarefa` confere contra o diff. Sem texto, diga que não há, e
+     esse ângulo não roda;
    - o smoke test: "evidência em `<pasta>/evidence/<tarefa>/`" ou
      "smoke test pulado: <motivo>". O revisor não lê o seu relatório final, então
      um pulo que ninguém contou para ele parece etapa esquecida;
    - a partir da segunda rodada, o caminho do `resolvidos.md`.
 
+   **Cada subagente com até uns 5 minutos de trabalho.** Vale para revisor e
+   verificador. Divida antes de chamar, nunca depois de esperar:
+   - **por ângulo**, como abaixo;
+   - **por grupo de arquivos**, quando o diff passa de uns 10 arquivos ou 400
+     linhas: um revisor no backend (`modules/`), outro no frontend
+     (`resources/js/`), outro nos testes, cada um com os ângulos da rodada. Diga
+     a cada um quais arquivos são dele e quais ficaram com os outros.
+   Um revisor que demorou mais de 5 minutos numa rodada é sinal para dividir
+   mais na rodada seguinte.
+
+   **Na primeira rodada, dois revisores em paralelo** (ou mais, divididos por
+   arquivo como acima). Chame todos **na mesma mensagem**, cada um com a sua
+   parte dos ângulos:
+   - A: `seguranca`, `regras-fisioweb` e `fidelidade-a-tarefa`;
+   - B: `casos-de-borda`, `lacuna-de-verificacao` e `estrutura`. No pedido do B,
+     diga que o A roda `seguranca`, `regras-fisioweb` e `fidelidade-a-tarefa`
+     nesta rodada.
+
+   Junte os dois relatórios num só e tire os repetidos (mesmo defeito, mesmo
+   lugar, mesmo motivo: fica um, dizendo que os dois acharam). Se a ferramenta
+   não chamar dois subagentes ao mesmo tempo, chame um depois do outro. Da
+   segunda rodada em diante, um revisor só, a não ser que o escopo não caiba em
+   5 minutos: aí divida por arquivo.
+
 4. **Chame o verificador** (`verificador-de-achados`) com o
-   relatório inteiro do revisor, a base e a tarefa. Se houver descrição da
-   tarefa, copie o texto como foi escrito, sem resumir, para
-   `<pasta>/review/<tarefa>/tarefa.md` e passe o caminho. Ele devolve uma
-   decisão por achado e o veredito recalculado.
+   relatório inteiro do revisor (na primeira rodada, o relatório juntado), a
+   base e a tarefa. Passe também o caminho do `tarefa.md` salvo no passo 3, se
+   houver. Ele devolve uma decisão por achado e o veredito recalculado. Com mais
+   de uns 6 achados, divida os achados entre verificadores em paralelo (cada um
+   recebe o relatório inteiro e a lista dos achados que são dele) e junte as
+   decisões.
 
 5. **Registre** as decisões em `<pasta>/review/<tarefa>/decisoes.md` (rodada,
    achado, decisão, gravidade final). Achados `FALSO` e `REBAIXADO` vão também
@@ -84,8 +115,9 @@ revisão adversária.
 
 9. **Nova rodada.** Os ângulos são `seguranca` e `regras-fisioweb` (sempre),
    mais `estrutura` se a correção mexeu em migration, model, fronteira de módulo
-   ou listagem, mais `lacuna-de-verificacao` se mudou comportamento, mais os
-   ângulos que acharam problema. Na dúvida, os cinco. Volte ao passo 3.
+   ou listagem, mais `lacuna-de-verificacao` e `fidelidade-a-tarefa` se mudou
+   comportamento, mais os ângulos que acharam problema. Na dúvida, os seis.
+   Volte ao passo 3.
 
 **Pare antes do limite** se a correção de uma rodada criou o problema da
 seguinte duas vezes seguidas. Dê nome ao tipo de erro, procure no diff todos os
@@ -119,6 +151,8 @@ por último **"Gostaria de fazer code review?"** só quando uma destas valer:
 Não pergunte no meio da feature, com tarefa ainda pendente, nem quando a
 revisão foi chamada pela skill `correcao-rapida`: lá a pergunta é dela, no fim.
 
-Com o sim, siga `docs/ai-harness/CODE_REVIEW.md`: rodar `bin/code-review` numa
-sessão separada, mostrar os achados aqui, perguntar "Deseja corrigir?" e
+Com o sim, você pode usar a skill `revisao-codigo` (revisão da branch inteira em
+paralelo com o subagente `revisor-codigo`, que funciona em Claude Code, Cursor e
+Antigravity) ou seguir `docs/ai-harness/CODE_REVIEW.md` (`bin/code-review` via
+CLI do Claude Code), mostrar os achados aqui, perguntar "Deseja corrigir?" e
 corrigir com teste primeiro.

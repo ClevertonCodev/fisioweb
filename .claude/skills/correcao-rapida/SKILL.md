@@ -116,8 +116,9 @@ refaça a correção. Sem esse vermelho, o teste não prova nada.
 
 ### 6. Smoke test e revisão adversária?
 
-Faça as duas perguntas juntas (`AskUserQuestion` no Claude Code, ou em texto
-com as opções numeradas), cada uma com a sua recomendação e o motivo:
+Faça as duas perguntas juntas (`AskUserQuestion` no Claude Code, `ask_question`
+no Antigravity, ou em texto com as opções numeradas), cada uma com a sua
+recomendação e o motivo:
 
 - **"Rodar smoke test?"** Recomende "sim" quando a mudança aparece numa tela ou
   num fluxo. O smoke simula um usuário no Chromium headless (skill

@@ -47,7 +47,7 @@ Leia a referência certa antes de desenhar ou revisar a parte correspondente. Co
 
 ## Antes de desenhar: leia o código, depois pergunte
 
-No fisioweb não há arquivo de contexto de marketing, e o `AGENTS.md` proíbe criar `.agents/`. O contexto vem do código; o que o código não diz, pergunte ao usuário.
+No fisioweb não há arquivo de contexto de marketing (não leia nem crie `.agents/product-marketing-context.md`; `.agents/` aqui existe apenas para a ponte de configuração do Antigravity). O contexto vem do código; o que o código não diz, pergunte ao usuário.
 
 **Leia:**
 

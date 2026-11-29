@@ -1,0 +1,6 @@
+{
+  "name": "fisioweb",
+  "displayName": "Fisioweb Harness",
+  "version": "1.0.0",
+  "description": "Subagentes de revisão adversária, verificação de achados e QA de aceite do fisioweb, apontando para a fonte única em .claude/agents/."
+}

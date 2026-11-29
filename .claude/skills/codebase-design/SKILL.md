@@ -34,7 +34,7 @@ Esta seção vale por cima do texto original, que está abaixo dela. Origem: `ma
   - substituível localmente: o banco nos testes PHPUnit com `RefreshDatabase`;
   - externa de verdade (mock): Twilio/WhatsApp, Cloudflare R2, Google Calendar e o envio de e-mail. Entram por Interface ligada no ServiceProvider do módulo.
 - **"Aceite a dependência, não crie"**, em PHP, é injeção pelo construtor de uma Interface ligada no ServiceProvider. No React, é receber pela prop ou pelo hook de `application/`.
-- **Desenhar duas vezes** ([DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)): os subagentes recebem também os caminhos das skills do projeto que valem para a área (backend ou frontend). O desenho escolhido vai para o `decisoes.md` da feature (skill `refinar`). Se cumprir os três critérios de ADR da skill `domain-modeling`, vira ADR em `docs/adr/`.
+- **Desenhar duas vezes** ([DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)): os subagentes (no Antigravity, `invoke_subagent` com `TypeName: "research"` em paralelo) recebem também os caminhos das skills do projeto que valem para a área (backend ou frontend). O desenho escolhido vai para o `decisoes.md` da feature (skill `refinar`). Se cumprir os três critérios de ADR da skill `domain-modeling`, vira ADR em `docs/adr/`.
 - **Glossário:** onde o texto diz `GLOSSARY.md`, use `docs/glossario.md` (skill `domain-modeling`).
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.

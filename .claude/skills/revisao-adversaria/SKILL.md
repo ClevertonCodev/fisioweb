@@ -18,6 +18,7 @@ As instruções de cada um ficam em `.claude/agents/<nome>.md`, a fonte única.
 |---|---|
 | Claude Code | ferramenta Agent com `subagent_type: "revisor-adversario"` ou `"verificador-de-achados"` |
 | Cursor | o subagente de mesmo nome, que o Cursor carrega de `.claude/agents/` |
+| Antigravity | ferramenta `invoke_subagent` com `TypeName: "revisor-adversario"` ou `"verificador-de-achados"` (carregados pelo plugin `.agents/plugins/fisioweb/`); se não aparecerem listados, registre antes com `define_subagent` (sem `EnableWriteTools`) usando o conteúdo de `.claude/agents/<nome>.md` |
 | Codex ou outro | um subagente novo, sem o histórico desta conversa, cuja instrução é o conteúdo inteiro de `.claude/agents/<nome>.md` seguido do pedido |
 
 Se o seu agente não consegue abrir subagente, pare e diga ao usuário: a

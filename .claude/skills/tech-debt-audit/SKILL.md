@@ -33,7 +33,8 @@ Esta seção vale por cima do texto original, que está abaixo dela. Origem: `ks
   - testes: `composer run test` e `npm run test`.
 
   `knip`, `madge` e `depcheck` não estão no `package.json`, e o PHPStan/Larastan não está instalado: peça antes de rodar por `npx` ou de instalar, e anote no relatório o que ficou sem rodar.
-- **Repositório grande:** um subagente `Explore` por módulo backend (`modules/Admin`, `Clinic`, `Patient`, `Media`, `Pdf`, `Cloudflare`, `WhatsApp`) e um para `resources/js/`.
+- **Repositório grande:** um subagente `Explore` (no Antigravity, `invoke_subagent` com `TypeName: "research"`) por módulo backend (`modules/Admin`, `Clinic`, `Patient`, `Media`, `Pdf`, `Cloudflare`, `WhatsApp`) e um para `resources/js/`.
+- **Ferramentas de orquestração:** onde o texto abaixo cita `TodoWrite`, use `update_steps` no Antigravity (ou a lista de passos do agente); onde cita `Task tool`, use `invoke_subagent` no Antigravity.
 - **Segurança:** esta auditoria pega só higiene de segurança. Para revisão de verdade, use a skill `security-audit`. Nunca ponha dado real de paciente nem segredo do `.env` no relatório.
 - **Depois da auditoria:** achado que vai virar trabalho segue o ciclo (`refinar` ou direto `criar-tarefas`). Esta skill não corrige código.
 

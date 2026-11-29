@@ -26,7 +26,7 @@ This skill is agent-neutral:
 - **`general` agent** is a delegated agent for broad investigation and bounded local execution.
 - **`subagent_type:`** in a heading names which of these two delegated agent roles runs that work.
 
-Use equivalent platform capabilities while preserving role, write-isolation, prompt, and independence boundaries.
+Use equivalent platform capabilities while preserving role, write-isolation, prompt, and independence boundaries. In Antigravity, **Task tool** maps to `invoke_subagent`, **`research` agent** maps to `TypeName: "research"`, and **`general` agent** maps to `TypeName: "self"`.
 
 ## Universal execution safety
 

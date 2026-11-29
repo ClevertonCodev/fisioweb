@@ -36,9 +36,11 @@ que pediu:
 
 - **Chamada:** `/qa-mestre prototipo` roda só esse modo; `/qa-mestre testes tela`
   junta dois. Sem modo, pergunte quais rodar (`AskUserQuestion` com
-  `multiSelect: true`; no Cursor, em texto com os modos numerados), uma opção por
-  modo, com o custo na descrição. A ferramenta aceita até 4 opções: com os
-  cinco, junte `quebrar` e `acesso` numa opção ou pergunte em texto.
+  `multiSelect: true` no Claude Code; `ask_question` com `is_multi_select: true`
+  no Antigravity; no Cursor, em texto com os modos numerados), uma opção por
+  modo, com o custo na descrição. No Claude Code a ferramenta aceita até 4
+  opções: com os cinco, junte `quebrar` e `acesso` numa opção ou pergunte em
+  texto.
 - **A preparação é comum** (passos 1 e 2) e roda uma vez, criando só o que os
   modos escolhidos precisam: usuário QA só para `tela`, `quebrar` e `acesso`;
   protótipo só para `prototipo`; nada de usuário para `testes`.
@@ -91,8 +93,9 @@ hash), só mexe no que tem e-mail `qa-<alvo>--*@exemplo.test` e pode rodar de
 novo sem duplicar (reativa e troca a senha). Nunca `INSERT` direto. Numa
 worktree, prefixe com `fisio-app exec`; no checkout principal, rode `php` direto.
 
-**Pergunte o id da clínica ao usuário** antes de rodar (`AskUserQuestion`; no
-Cursor, em texto). O script lista as clínicas quando o id não existe:
+**Pergunte o id da clínica ao usuário** antes de rodar (`AskUserQuestion` no
+Claude Code, `ask_question` no Antigravity; no Cursor, em texto). O script lista
+as clínicas quando o id não existe:
 `php tools/playwright/qa-mestre/usuarios.php clinica --clinica 0 --alvo x`.
 
 | Precisa de | Comando |
@@ -236,13 +239,14 @@ Com as fatias montadas, mostre o plano numa tabela, uma linha por fatia:
 estados), celular, tema escuro. Embaixo da tabela, uma linha com o tempo em
 paralelo (o da fatia mais lenta) e o **total de tokens** (a soma das fatias).
 
-Depois, **uma pergunta só** (`AskUserQuestion` com `multiSelect: true`): "Quais
-fatias eu rodo?", uma opção por fatia, com os critérios, o tempo e os tokens na
-descrição, e todas recomendadas. A ferramenta aceita até 4 opções: com 5
-fatias, ou no Cursor, pergunte em texto, com as fatias numeradas, e o usuário
-responde quais rodar. A resposta livre ("Outra") serve para ajustar o plano:
-juntar ou separar fatias, trocar o usuário. Ajustou? Mostre o plano de novo e
-pergunte de novo.
+Depois, **uma pergunta só** (`AskUserQuestion` com `multiSelect: true` no Claude
+Code; `ask_question` com `is_multi_select: true` no Antigravity): "Quais fatias
+eu rodo?", uma opção por fatia, com os critérios, o tempo e os tokens na
+descrição, e todas recomendadas. No Claude Code a ferramenta aceita até 4 opções:
+com 5 fatias, ou no Cursor, pergunte em texto, com as fatias numeradas, e o
+usuário responde quais rodar. A resposta livre ("Outra") serve para ajustar o
+plano: juntar ou separar fatias, trocar o usuário. Ajustou? Mostre o plano de
+novo e pergunte de novo.
 
 **Fatia que o usuário não escolheu não é aprovada.** Os critérios dela entram
 no `QA.md` como NÃO VERIFICÁVEL, com o motivo "pulado pelo operador", e por
@@ -257,9 +261,14 @@ mensagem**, para rodarem ao mesmo tempo.
 Cada fatia grava o seu `QA-<fatia>.md` na pasta de QA (ex.: `QA-usuarios.md`,
 `QA-testes.md`). **Só você escreve o `QA.md`**, juntando as fatias no passo 4.
 
-`subagent_type: "testador-de-aceite"`. Na fatia do modo `testes`, passe também
-`model: "sonnet"`: ler e rodar teste não precisa do modelo maior. Os modos de
-tela ficam no modelo padrão. Em todo pedido vão:
+Chame o subagente `testador-de-aceite` (`subagent_type: "testador-de-aceite"` no
+Claude Code; `invoke_subagent` com `TypeName: "testador-de-aceite"` no
+Antigravity, carregado pelo plugin `.agents/plugins/fisioweb/` — fallback:
+`define_subagent` com `EnableWriteTools: true` usando o conteúdo de
+`.claude/agents/testador-de-aceite.md`). Na fatia do modo `testes`, passe também
+`model: "sonnet"` no Claude Code (`Model: "flash"` no Antigravity): ler e rodar
+teste não precisa do modelo maior. Os modos de tela ficam no modelo padrão
+(`inherit`). Em todo pedido vão:
 
 - o caminho da pasta de QA e do `criterios.md`;
 - **o modo e a fatia**: quais critérios são dela e o nome do arquivo de saída
@@ -322,8 +331,8 @@ Ao fim de **cada** rodada, antes de corrigir qualquer coisa, mostre ao usuário:
 Tudo PASSOU ou FORA DO QA, sem achado Crítico ou Major? Não há o que perguntar:
 vá para o passo 6.
 
-Senão, pergunte (`AskUserQuestion`; no Cursor, em texto com as opções
-numeradas), com a recomendação marcada:
+Senão, pergunte (`AskUserQuestion` no Claude Code, `ask_question` no Antigravity;
+no Cursor, em texto com as opções numeradas), com a recomendação marcada:
 
 1. **Corrigir e rodar a rodada <N+1>**: passo 5 e, depois, as fatias de novo.
 2. **Só corrigir**: passo 5 e para. O usuário chama a skill de novo quando
@@ -344,7 +353,7 @@ Cada FALHOU tem uma de três causas:
 
 | Causa | O que fazer |
 |---|---|
-| **Bug da entrega** | corrija como na `implementar-tarefa`: primeiro um teste que reproduz, depois a correção. Rode `bash bin/verificar.sh` (fora da hora em que a fatia de testes roda). Se mudou comportamento de backend, uma rodada focada da `revisao-adversaria`, com um `revisor-adversario` só, `model: "sonnet"` e o escopo nos arquivos da correção |
+| **Bug da entrega** | corrija como na `implementar-tarefa`: primeiro um teste que reproduz, depois a correção. Rode `bash bin/verificar.sh` (fora da hora em que a fatia de testes roda). Se mudou comportamento de backend, uma rodada focada da `revisao-adversaria`, com um `revisor-adversario` só, `model: "sonnet"` (`Model: "flash"` no Antigravity) e o escopo nos arquivos da correção |
 | **Teste não confere o critério** ou **sem teste** | escreva ou corrija o teste, veja ficar vermelho com o código quebrado e verde com o certo |
 | **Critério errado ou ambíguo** | não é com você: leve ao usuário. Se ele mudar o critério, registre no `criterios.md` quem mudou e quando |
 

@@ -17,7 +17,7 @@ Esta seção vale por cima do texto original, que está abaixo dela. Origem: `ob
   - `storage/logs/laravel.log` ou `php artisan pail`;
   - `php artisan queue:failed`, para job (WhatsApp, PDF, R2, e-mail);
   - a aba de rede e o console via skill `qa-navegador`: o `flow.mjs` caça erro de console, rede e Laravel num Chromium headless. Nunca use o Chrome do usuário;
-  - numa worktree do `fisio-app`, o `CLAUDE.local.md` da pasta diz como rodar e ver no navegador.
+  - numa worktree do `fisio-app`, o `AMBIENTE.md` (ou `CLAUDE.local.md`) da pasta diz como rodar e ver no navegador.
 - **Sempre teste com outra clínica.** Muito bug do fisioweb é dado que vaza ou some entre clínicas (`clinic_id` faltando na query, Policy faltando). Reproduza com um usuário da clínica dona e com um de outra clínica.
 - **Esperar por condição** ([condition-based-waiting.md](condition-based-waiting.md)): nos testes do frontend, use `findBy*` e `waitFor` do Testing Library, nunca `setTimeout`.
 - **[find-polluter.sh](find-polluter.sh)** roda `npm test <arquivo>` e serve para os testes Vitest (`'resources/js/test/*.test.tsx'`). Para PHPUnit, rode `php artisan test --filter` arquivo por arquivo.

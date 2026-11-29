@@ -54,7 +54,7 @@ Colete uma vez e repasse a todas as lentes:
 
 ### 3. Revise por lentes, em paralelo
 
-Abra os subagentes **numa única mensagem**, um por lente (no Claude Code, ferramenta Agent com `subagent_type: "general-purpose"`). Use só as lentes que fazem sentido para o diff:
+Abra os subagentes **numa única mensagem**, um por lente (no Claude Code, ferramenta Agent com `subagent_type: "general-purpose"`; no Antigravity, `invoke_subagent` com `TypeName: "self"`). Use só as lentes que fazem sentido para o diff:
 
 - **Correção:** bug de lógica, exceção não tratada, caso de borda, off-by-one, condição de corrida, invariante quebrada, vazamento de recurso. A lente de maior valor.
 - **Design e clareza:** nome que não diz o que a coisa faz, lógica duplicada dentro da mudança, abstração para uma necessidade que o diff não tem, função fazendo coisas sem relação, código morto. São juízos, não regras duras.

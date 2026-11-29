@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. Only run when explicitly invoked by the user (does not auto-invoke).
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,8 @@ Esta seção vale por cima do texto original, que está abaixo dela. Origem: `ma
 - **Glossário e ADRs:** onde o texto diz `GLOSSARY.md`, leia e grave em `docs/glossario.md`. Os ADRs ficam em `docs/adr/` no formato do projeto (skill `domain-modeling`). Leia os ADRs da área antes de propor: um candidato que contradiz um ADR só entra se o atrito justificar reabrir o ADR, com o aviso no cartão.
 - **As regras do projeto contam como ADRs.** Um candidato que fura a fronteira entre módulos backend (`architecture-paradigm-modular-monolith`), a separação de camadas do backend (`backend-clean-code`) ou a do frontend (`frontend-ddd`) recebe o mesmo aviso de conflito. Não entra como recomendação normal.
 - **Onde olhar primeiro:** além do `git log`, as pastas recentes de `.ai-workbench/` (o `DEFERRED.md` de cada uma lista o que ficou para depois) mostram onde o código está mexendo.
-- **Exploração:** o subagente que anda pelo código é o `Explore`. Separe backend (`modules/`) de frontend (`resources/js/`) se o escopo pegar os dois.
+- **Exploração:** o subagente que anda pelo código é o `Explore` (no Antigravity, `invoke_subagent` com `TypeName: "research"`). Separe backend (`modules/`) de frontend (`resources/js/`) se o escopo pegar os dois.
+- **Carregar outras skills:** onde o texto abaixo diz `Call the Skill tool with "<nome>"`, no Antigravity leia diretamente `.claude/skills/<nome>/SKILL.md` com `read_file`.
 - **Relatório HTML:** continua no diretório temporário, fora do repositório. Mande o caminho absoluto ao usuário.
 - **Interrogatório (passo 3):** onde o texto manda chamar a skill "grilling", chame a skill `refinar`. Ela faz uma pergunta por vez e grava cada decisão no `decisoes.md` da feature. Depois, o candidato escolhido segue o ciclo normal: `escrever-plano`, `criar-tarefas`, `implementar-tarefa` e `revisao-adversaria`. Esta skill não refatora nada sozinha.
 - **Candidato descartado com motivo que precisa durar:** ofereça o ADR em `docs/adr/` (numeração de três dígitos, seguindo o maior número da pasta). Candidato só adiado vai para o `DEFERRED.md` da feature, ou para o `.ai-workbench/DEFERRED.md` se não tiver feature.

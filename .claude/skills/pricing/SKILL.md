@@ -38,7 +38,7 @@ da feature que ele indicar.
   `resources/js/pages/admin/feature/`: como os campos aparecem para quem
   cadastra o plano.
 
-Não leia nem crie `.agents/` (o `AGENTS.md` proíbe essa pasta).
+Não leia nem crie `.agents/product-marketing-context.md` (`.agents/` neste repositório existe apenas para a ponte de configuração do Antigravity, não para contexto de marketing).
 
 **2. Pergunte só o que o código não diz.** Uma pergunta por vez, com a
 recomendação primeiro:

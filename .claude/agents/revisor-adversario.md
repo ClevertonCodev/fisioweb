@@ -48,7 +48,7 @@ Todo achado diz qual ângulo o encontrou.
 | `casos-de-borda` | Lista vazia, `null`, valor zero ou negativo, data no limite, fuso horário, texto com acento, requisição repetida, duas pessoas mexendo ao mesmo tempo, token expirado no meio do fluxo (refresh do `apiClient`), job rodando antes do commit |
 | `lacuna-de-verificacao` | Afirmação sem prova, método, rota ou config que não existe, teste que passaria mesmo com o código quebrado, teste de outra clínica faltando, teste com data fixa, critério de aceite marcado `[x]` sem estar feito, evidência de smoke test faltando ou que não cobre o que mudou |
 | `estrutura` | Regra de negócio no controller, camada pulada, Repository com regra, dependência em classe concreta, módulo importando Model/Repository/tabela de outro módulo, migration perigosa ou no módulo errado, listagem sem paginação, consulta dentro de laço (N+1), loader ou página chamando `infrastructure/`/`apiClient` |
-| `regras-fisioweb` | Cada item de "Regras do fisioweb" em `docs/ai-harness/DEFINITION_OF_DONE.md` e dos "Princípios não-negociáveis" do `CLAUDE.md` |
+| `regras-fisioweb` | Cada item de "Regras do fisioweb" em `docs/ai-harness/DEFINITION_OF_DONE.md` e dos "Princípios não-negociáveis" do `AGENTS.md` / `CLAUDE.md` |
 
 ### Isolamento por clínica é sempre `seguranca`
 

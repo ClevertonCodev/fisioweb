@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Orientação para os agentes de IA neste repositório (Claude Code e Cursor). O `CLAUDE.md` só importa este arquivo. **Detalhes vivem nas skills em `.claude/skills/`**, que as duas ferramentas leem — este arquivo aponta para onde olhar.
+Orientação para os agentes de IA neste repositório (Claude Code, Cursor e Antigravity). O `CLAUDE.md` só importa este arquivo. **Detalhes vivem nas skills em `.claude/skills/`**, lidas pelo Claude Code, pelo Cursor e pelo Antigravity (via `.agents/skills.json`) — este arquivo aponta para onde olhar.
 
 ## Project Overview
 
@@ -117,7 +117,7 @@ Path alias: `@` → `resources/js/` (definido em `tsconfig.json` e `vite.config.
 
 ## Skill Map — sempre consulte antes de implementar
 
-Skills vivem só em **`.claude/skills/`** e subagentes só em **`.claude/agents/`**. O Claude Code lê essas pastas, e o Cursor também as carrega (compatibilidade com o Claude). Não crie cópia em `.cursor/skills/`, `.cursor/agents/` nem `.agents/`: o Claude Code não lê `.agents/`, e uma cópia em `.cursor/` passa na frente da `.claude/` no Cursor. Cada skill tem `SKILL.md` (resumo + decisão rápida) e `references/`. No frontmatter de subagente, escreva a `description` numa linha só: o Cursor não lê o bloco `>` de várias linhas.
+Skills vivem só em **`.claude/skills/`** e subagentes só em **`.claude/agents/`** (fonte única). O Claude Code e o Cursor leem essas pastas diretamente; o Antigravity lê `.claude/skills/` via `.agents/skills.json` e registra os subagentes por pontes finas em `.agents/plugins/fisioweb/agents/` (que apontam para `.claude/agents/`). Não crie cópias de skills em `.cursor/skills/` nem `.agents/skills/`, nem duplique o conteúdo de subagentes em `.cursor/agents/` ou `.agents/`: uma cópia em `.cursor/` passa na frente da `.claude/` no Cursor e cópias saem de sincronia. Cada skill tem `SKILL.md` (resumo + decisão rápida) e `references/`. No frontmatter de subagente, escreva a `description` numa linha só: o Cursor não lê o bloco `>` de várias linhas.
 
 ### Backend
 | Vou fazer | Skill |
@@ -203,8 +203,8 @@ avise o usuário na hora, dizendo qual chave apareceu. Nunca commite o `.env`.
 ## Antes de começar: vibe code ou spec
 
 Todo **pedido novo do usuário** que muda código começa com uma pergunta, feita
-com a ferramenta de pergunta do agente (`AskUserQuestion` no Claude Code) ou em
-texto com as opções numeradas:
+com a ferramenta de pergunta do agente (`AskUserQuestion` no Claude Code,
+`ask_question` no Antigravity) ou em texto com as opções numeradas:
 
 1. **Classifique** o pedido: bug, ajuste (tela, texto, regra pequena) ou
    funcionalidade.

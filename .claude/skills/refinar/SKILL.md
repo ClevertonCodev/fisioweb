@@ -12,8 +12,9 @@ decisões de que outras dependem.
 ## Regras
 
 - **Uma pergunta por vez**, com a ferramenta de pergunta do agente
-  (`AskUserQuestion` no Claude Code) ou, sem ela, em texto, com as opções
-  numeradas. Para cada uma, dê a sua resposta recomendada como primeira opção.
+  (`AskUserQuestion` no Claude Code, `ask_question` no Antigravity) ou, sem ela,
+  em texto, com as opções numeradas. Para cada uma, dê a sua resposta
+  recomendada como primeira opção.
 - **Se o código responde, não pergunte.** Antes de perguntar como algo funciona
   hoje, procure no repositório: módulos em `modules/`, telas em
   `resources/js/pages/`, ADRs em `docs/adr/`, docs em `docs/`, as features
